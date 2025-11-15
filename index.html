@@ -1,0 +1,1090 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AD Maker Portfolio</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      transition: background-color 0.4s ease, color 0.4s ease;
+      overflow-x: hidden;
+    }
+
+    body.light-mode {
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%) !important;
+      color: #2d3748 !important;
+    }
+
+    body.dark-mode {
+      background: linear-gradient(135deg, #1a202c 0%, #2d3748 100%) !important;
+      color: #e2e8f0 !important;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 1.5rem 0;
+      backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+    }
+
+    body.light-mode nav {
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    body.dark-mode nav {
+      background: rgba(26, 32, 44, 0.9);
+      box-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .nav-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: fadeInLeft 0.8s ease;
+    }
+
+    .nav-controls {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      animation: fadeInRight 0.8s ease;
+    }
+
+    .toggle-btn {
+      padding: 0.5rem 1rem;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    body.light-mode .toggle-btn {
+      background: #667eea;
+      color: white;
+    }
+
+    body.dark-mode .toggle-btn {
+      background: #764ba2;
+      color: white;
+    }
+
+    .toggle-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-content {
+      text-align: center;
+      z-index: 1;
+      animation: fadeInUp 1s ease;
+    }
+
+    .hero h1 {
+      font-size: 4rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: slideInDown 1s ease;
+    }
+
+    .hero p {
+      font-size: 1.5rem;
+      margin-bottom: 2rem;
+      opacity: 0.9;
+      animation: fadeIn 1.2s ease;
+    }
+
+    .cta-button {
+      padding: 1rem 2.5rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      transition: all 0.3s ease;
+      box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+      animation: fadeInUp 1.4s ease;
+    }
+
+    .cta-button:hover {
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 0 15px 40px rgba(102, 126, 234, 0.5);
+    }
+
+    /* Floating Elements */
+    .floating-element {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.1;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .floating-element:nth-child(1) {
+      width: 80px;
+      height: 80px;
+      top: 20%;
+      left: 10%;
+      background: #667eea;
+      animation-delay: 0s;
+    }
+
+    .floating-element:nth-child(2) {
+      width: 60px;
+      height: 60px;
+      top: 60%;
+      right: 15%;
+      background: #764ba2;
+      animation-delay: 2s;
+    }
+
+    .floating-element:nth-child(3) {
+      width: 100px;
+      height: 100px;
+      bottom: 20%;
+      left: 20%;
+      background: #667eea;
+      animation-delay: 4s;
+    }
+
+    /* About Section */
+    .about {
+      padding: 6rem 0;
+      animation: fadeIn 1s ease;
+    }
+
+    .section-title {
+      font-size: 3rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 3rem;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .about-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .about-text {
+      font-size: 1.2rem;
+      line-height: 1.8;
+      opacity: 0.9;
+    }
+
+    .about-image {
+      width: 100%;
+      height: 400px;
+      border-radius: 20px;
+      overflow: hidden;
+      position: relative;
+      transition: transform 0.3s ease;
+    }
+
+    body.light-mode .about-image {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      box-shadow: 0 20px 60px rgba(102, 126, 234, 0.3);
+    }
+
+    body.dark-mode .about-image {
+      background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+      box-shadow: 0 20px 60px rgba(118, 75, 162, 0.3);
+    }
+
+    .about-image:hover {
+      transform: scale(1.05) rotate(2deg);
+    }
+
+    .about-image svg {
+      width: 100%;
+      height: 100%;
+      opacity: 0.3;
+    }
+
+    /* Services Section */
+    .services {
+      padding: 6rem 0;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .service-card {
+      padding: 2.5rem;
+      border-radius: 20px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    body.light-mode .service-card {
+      background: rgba(255, 255, 255, 0.8);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    body.dark-mode .service-card {
+      background: rgba(45, 55, 72, 0.8);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .service-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 50px rgba(102, 126, 234, 0.3);
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+
+    .service-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .service-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    .service-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+
+    .service-card p {
+      opacity: 0.8;
+      line-height: 1.6;
+    }
+
+    /* Projects Section */
+    .projects {
+      padding: 6rem 0;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .project-card {
+      border-radius: 20px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    body.light-mode .project-card {
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    body.dark-mode .project-card {
+      background: rgba(45, 55, 72, 0.9);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .project-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 20px 50px rgba(102, 126, 234, 0.3);
+    }
+
+    .project-image {
+      width: 100%;
+      height: 200px;
+      overflow: hidden;
+    }
+
+    .project-image svg {
+      width: 100%;
+      height: 100%;
+      transition: transform 0.3s ease;
+    }
+
+    .project-card:hover .project-image svg {
+      transform: scale(1.1);
+    }
+
+    .project-content {
+      padding: 1.5rem;
+    }
+
+    .project-content h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+
+    .project-content p {
+      opacity: 0.8;
+      line-height: 1.6;
+    }
+
+    /* Contact Section */
+    .contact {
+      padding: 6rem 0;
+      text-align: center;
+    }
+
+    .contact-button {
+      padding: 1.2rem 3rem;
+      font-size: 1.2rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      transition: all 0.3s ease;
+      box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+      margin-top: 2rem;
+    }
+
+    .contact-button:hover {
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 0 15px 40px rgba(102, 126, 234, 0.5);
+    }
+
+    /* Footer */
+    .footer {
+      padding: 4rem 0 2rem;
+      margin-top: 4rem;
+    }
+
+    body.light-mode .footer {
+      background: rgba(255, 255, 255, 0.9);
+      border-top: 1px solid rgba(102, 126, 234, 0.1);
+    }
+
+    body.dark-mode .footer {
+      background: rgba(26, 32, 44, 0.9);
+      border-top: 1px solid rgba(102, 126, 234, 0.2);
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .footer-section h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .footer-section h4 {
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+
+    .footer-section ul {
+      list-style: none;
+    }
+
+    .footer-section ul li {
+      margin-bottom: 0.5rem;
+      opacity: 0.8;
+    }
+
+    .footer-section ul li a {
+      text-decoration: none;
+      color: inherit;
+      transition: color 0.3s ease;
+    }
+
+    .footer-section ul li a:hover {
+      color: #667eea;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .social-link {
+      display: inline-block;
+      font-size: 1.5rem;
+      text-decoration: none;
+      transition: transform 0.3s ease;
+    }
+
+    .social-link:hover {
+      transform: translateY(-3px) scale(1.2);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(102, 126, 234, 0.1);
+      opacity: 0.7;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes fadeInRight {
+      from {
+        opacity: 0;
+        transform: translateX(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes slideInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-20px) rotate(180deg);
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+
+      .hero p {
+        font-size: 1.2rem;
+      }
+
+      .about-content {
+        grid-template-columns: 1fr;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-content {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .section-title {
+        font-size: 2rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .footer-content {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body class="light-mode">
+  <nav>
+   <div class="container">
+    <div class="nav-content">
+     <div class="logo">
+      AD Maker
+     </div>
+     <div class="nav-controls"><button class="toggle-btn" id="themeToggle">🌙 Dark</button> <button class="toggle-btn" id="langToggle">🇪🇸 ES</button>
+     </div>
+    </div>
+   </div>
+  </nav>
+  <section class="hero">
+   <div class="floating-element"></div>
+   <div class="floating-element"></div>
+   <div class="floating-element"></div>
+   <div class="container">
+    <div class="hero-content">
+     <h1 id="heroTitle">Creative AD Solutions</h1>
+     <p id="heroSubtitle">Transforming Ideas into Stunning Advertisements</p><button class="cta-button" id="ctaButton">Get Started</button>
+    </div>
+   </div>
+  </section>
+  <section class="about">
+   <div class="container">
+    <h2 class="section-title" id="aboutTitle">About Us</h2>
+    <div class="about-content">
+     <div class="about-text">
+      <p id="aboutText">We specialize in creating compelling advertisements that capture attention and drive results. With years of experience and a passion for creativity, we bring your brand vision to life through innovative design and strategic messaging.</p>
+     </div>
+     <div class="about-image">
+      <svg viewbox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M44.7,-76.4C58.8,-69.2,71.8,-59.1,79.6,-45.8C87.4,-32.6,90,-16.3,88.5,-0.9C87,14.6,81.4,29.2,73.1,42.8C64.8,56.4,53.8,69,40.1,76.8C26.4,84.6,10,87.6,-5.8,87.2C-21.6,86.8,-36.8,82.9,-50.2,75.2C-63.6,67.5,-75.2,56,-81.8,42.2C-88.4,28.4,-90,12.2,-88.7,-3.5C-87.4,-19.2,-83.2,-34.4,-75.1,-47.8C-67,-61.2,-55,-72.8,-41.2,-80.2C-27.4,-87.6,-11.8,-90.8,2.4,-94.8C16.6,-98.8,30.6,-83.6,44.7,-76.4Z" transform="translate(100 100)" />
+      </svg>
+     </div>
+    </div>
+   </div>
+  </section>
+  <section class="services">
+   <div class="container">
+    <h2 class="section-title" id="servicesTitle">Our Services</h2>
+    <div class="services-grid">
+     <div class="service-card">
+      <div class="service-icon">
+       <i class="bi bi-lightbulb-fill" style="color: rgb(255, 166, 0);"></i>
+      </div>
+      <h3 id="service1Title">Brand Design</h3>
+      <p id="service1Text">Creating unique visual identities that make your brand stand out in the market.</p>
+     </div>
+     <div class="service-card">
+      <div class="service-icon">
+       <i class="bi bi-phone" style="color: rgb(104, 0, 189);"></i>
+      </div>
+      <h3 id="service2Title">Digital Campaigns</h3>
+      <p id="service2Text">Strategic digital advertising campaigns across all major platforms and channels.</p>
+     </div>
+     <div class="service-card">
+      <div class="service-icon">
+       <i class="bi bi-camera-reels" style="color: #0040b6;"></i>
+      </div>
+      <h3 id="service3Title">Video Production</h3>
+      <p id="service3Text">Professional video content that tells your story and engages your audience.</p>
+     </div>
+    </div>
+   </div>
+  </section>
+  <section class="projects">
+   <div class="container">
+    <h2 class="section-title" id="projectsTitle">Our Projects</h2>
+    <div class="projects-grid">
+     <div class="project-card">
+      <div class="project-image">
+       <svg viewbox="0 0 300 200" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="200" fill="url(#gradient1)" /> <circle cx="150" cy="100" r="40" fill="rgba(255,255,255,0.3)" /> <text x="150" y="170" text-anchor="middle" fill="white" font-size="16" font-weight="bold">
+         Brand A
+        </text> <defs>
+         <lineargradient id="gradient1" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" style="stop-color:#667eea" />
+          <stop offset="100%" style="stop-color:#764ba2" />
+         </lineargradient>
+        </defs>
+       </svg>
+      </div>
+      <div class="project-content">
+       <h3 id="project1Title">Tech Startup Rebrand</h3>
+       <p id="project1Text">Complete visual identity redesign for a growing tech company.</p>
+      </div>
+     </div>
+     <div class="project-card">
+      <div class="project-image">
+       <svg viewbox="0 0 300 200" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="200" fill="url(#gradient2)" /> <polygon points="150,60 180,120 120,120" fill="rgba(255,255,255,0.3)" /> <text x="150" y="170" text-anchor="middle" fill="white" font-size="16" font-weight="bold">
+         Campaign
+        </text> <defs>
+         <lineargradient id="gradient2" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" style="stop-color:#764ba2" />
+          <stop offset="100%" style="stop-color:#667eea" />
+         </lineargradient>
+        </defs>
+       </svg>
+      </div>
+      <div class="project-content">
+       <h3 id="project2Title">Social Media Campaign</h3>
+       <p id="project2Text">Viral marketing campaign that increased engagement by 300%.</p>
+      </div>
+     </div>
+     <div class="project-card">
+      <div class="project-image">
+       <svg viewbox="0 0 300 200" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="200" fill="url(#gradient3)" /> <rect x="100" y="70" width="100" height="60" rx="10" fill="rgba(255,255,255,0.3)" /> <text x="150" y="170" text-anchor="middle" fill="white" font-size="16" font-weight="bold">
+         Video
+        </text> <defs>
+         <lineargradient id="gradient3" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" style="stop-color:#667eea" />
+          <stop offset="100%" style="stop-color:#764ba2" />
+         </lineargradient>
+        </defs>
+       </svg>
+      </div>
+      <div class="project-content">
+       <h3 id="project3Title">Product Launch Video</h3>
+       <p id="project3Text">Cinematic product reveal that generated millions of views.</p>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section>
+  <section class="contact">
+   <div class="container">
+    <h2 class="section-title" id="contactTitle">Let's Work Together</h2>
+    <p id="contactText">Ready to elevate your brand? Get in touch with us today.</p><button class="contact-button" id="contactButton">Contact Us</button>
+   </div>
+  </section>
+  <footer class="footer">
+   <div class="container">
+    <div class="footer-content">
+     <div class="footer-section">
+      <h3 id="footerCompanyTitle">AD Maker</h3>
+      <p id="footerCompanyText">Creating stunning advertisements that drive results and elevate brands worldwide.</p>
+     </div>
+     <div class="footer-section">
+      <h4 id="footerServicesTitle">Services</h4>
+      <ul>
+       <li><a href="#" id="footerService1">Brand Design</a></li>
+       <li><a href="#" id="footerService2">Digital Campaigns</a></li>
+       <li><a href="#" id="footerService3">Video Production</a></li>
+      </ul>
+     </div>
+     <div class="footer-section">
+      <h4 id="footerContactTitle">Contact</h4>
+      <ul>
+       <li id="footerEmail">hello@admaker.com</li>
+       <li id="footerPhone">+1 (555) 123-4567</li>
+       <li id="footerAddress">123 Creative Street, Design City</li>
+      </ul>
+     </div>
+     <div class="footer-section">
+      <h4 id="footerFollowTitle">Follow Us</h4>
+      <div class="social-links"><a href="#" class="social-link"><i class="bi bi-facebook"></i></a> <a href="#" class="social-link"><i class="bi bi-linkedin"></i></a> <a href="#" class="social-link"><i class="bi bi-instagram"></i></a> <a href="#" class="social-link"><i class="bi bi-twitter-x"></i></a>
+      </div>
+     </div>
+    </div>
+    <div class="footer-bottom">
+     <p id="footerCopyright">© 2024 AD Maker. All rights reserved.</p>
+    </div>
+   </div>
+  </footer>
+  <script>
+    const defaultConfig = {
+      main_title: "Creative AD Solutions",
+      subtitle: "Transforming Ideas into Stunning Advertisements",
+      cta_button: "Get Started",
+      about_title: "About Us",
+      about_text: "We specialize in creating compelling advertisements that capture attention and drive results. With years of experience and a passion for creativity, we bring your brand vision to life through innovative design and strategic messaging.",
+      services_title: "Our Services",
+      service_1_title: "Brand Design",
+      service_2_title: "Digital Campaigns",
+      service_3_title: "Video Production",
+      contact_title: "Let's Work Together",
+      contact_button: "Contact Us",
+      background_color: "#f5f7fa",
+      surface_color: "#ffffff",
+      text_color: "#2d3748",
+      primary_action_color: "#667eea",
+      secondary_action_color: "#764ba2",
+      font_family: "Inter",
+      font_size: 16
+    };
+
+    const translations = {
+      en: {
+        heroTitle: "Creative AD Solutions",
+        heroSubtitle: "Transforming Ideas into Stunning Advertisements",
+        ctaButton: "Get Started",
+        aboutTitle: "About Us",
+        aboutText: "We specialize in creating compelling advertisements that capture attention and drive results. With years of experience and a passion for creativity, we bring your brand vision to life through innovative design and strategic messaging.",
+        servicesTitle: "Our Services",
+        service1Title: "Brand Design",
+        service1Text: "Creating unique visual identities that make your brand stand out in the market.",
+        service2Title: "Digital Campaigns",
+        service2Text: "Strategic digital advertising campaigns across all major platforms and channels.",
+        service3Title: "Video Production",
+        service3Text: "Professional video content that tells your story and engages your audience.",
+        projectsTitle: "Our Projects",
+        project1Title: "Tech Startup Rebrand",
+        project1Text: "Complete visual identity redesign for a growing tech company.",
+        project2Title: "Social Media Campaign",
+        project2Text: "Viral marketing campaign that increased engagement by 300%.",
+        project3Title: "Product Launch Video",
+        project3Text: "Cinematic product reveal that generated millions of views.",
+        contactTitle: "Let's Work Together",
+        contactText: "Ready to elevate your brand? Get in touch with us today.",
+        contactButton: "Contact Us",
+        footerCompanyTitle: "AD Maker",
+        footerCompanyText: "Creating stunning advertisements that drive results and elevate brands worldwide.",
+        footerServicesTitle: "Services",
+        footerService1: "Brand Design",
+        footerService2: "Digital Campaigns",
+        footerService3: "Video Production",
+        footerContactTitle: "Contact",
+        footerEmail: "hello@admaker.com",
+        footerPhone: "+1 (555) 123-4567",
+        footerAddress: "123 Creative Street, Design City",
+        footerFollowTitle: "Follow Us",
+        footerCopyright: "© 2024 AD Maker. All rights reserved.",
+        themeLight: "Light",
+        themeDark: "Dark",
+        langES: "🇪🇸 ES",
+        langEN: "🇬🇧 EN"
+      },
+      es: {
+        heroTitle: "Soluciones Publicitarias Creativas",
+        heroSubtitle: "Transformando Ideas en Anuncios Impresionantes",
+        ctaButton: "Comenzar",
+        aboutTitle: "Sobre Nosotros",
+        aboutText: "Nos especializamos en crear anuncios convincentes que capturan la atención y generan resultados. Con años de experiencia y pasión por la creatividad, damos vida a la visión de tu marca a través de diseño innovador y mensajes estratégicos.",
+        servicesTitle: "Nuestros Servicios",
+        service1Title: "Diseño de Marca",
+        service1Text: "Creando identidades visuales únicas que hacen destacar tu marca en el mercado.",
+        service2Title: "Campañas Digitales",
+        service2Text: "Campañas publicitarias digitales estratégicas en todas las plataformas principales.",
+        service3Title: "Producción de Video",
+        service3Text: "Contenido de video profesional que cuenta tu historia y conecta con tu audiencia.",
+        projectsTitle: "Nuestros Proyectos",
+        project1Title: "Rediseño de Startup Tech",
+        project1Text: "Rediseño completo de identidad visual para una empresa tecnológica en crecimiento.",
+        project2Title: "Campaña de Redes Sociales",
+        project2Text: "Campaña de marketing viral que aumentó el engagement en un 300%.",
+        project3Title: "Video de Lanzamiento",
+        project3Text: "Revelación cinematográfica de producto que generó millones de visualizaciones.",
+        contactTitle: "Trabajemos Juntos",
+        contactText: "¿Listo para elevar tu marca? Contáctanos hoy.",
+        contactButton: "Contáctanos",
+        footerCompanyTitle: "AD Maker",
+        footerCompanyText: "Creando anuncios impresionantes que generan resultados y elevan marcas mundialmente.",
+        footerServicesTitle: "Servicios",
+        footerService1: "Diseño de Marca",
+        footerService2: "Campañas Digitales",
+        footerService3: "Producción de Video",
+        footerContactTitle: "Contacto",
+        footerEmail: "hola@admaker.com",
+        footerPhone: "+1 (555) 123-4567",
+        footerAddress: "123 Calle Creativa, Ciudad Diseño",
+        footerFollowTitle: "Síguenos",
+        footerCopyright: "© 2024 AD Maker. Todos los derechos reservados.",
+        themeLight: " Claro",
+        themeDark: " Oscuro",
+        langES: "🇪🇸 ES",
+        langEN: "🇬🇧 EN"
+      }
+    };
+
+    let currentLang = 'en';
+    let isDarkMode = false;
+
+    const themeToggle = document.getElementById('themeToggle');
+    const langToggle = document.getElementById('langToggle');
+
+    themeToggle.addEventListener('click', () => {
+      isDarkMode = !isDarkMode;
+      document.body.classList.toggle('dark-mode');
+      document.body.classList.toggle('light-mode');
+      themeToggle.textContent = isDarkMode ? translations[currentLang].themeLight : translations[currentLang].themeDark;
+    });
+
+    langToggle.addEventListener('click', () => {
+      currentLang = currentLang === 'en' ? 'es' : 'en';
+      updateLanguage();
+      langToggle.textContent = currentLang === 'en' ? translations[currentLang].langES : translations[currentLang].langEN;
+    });
+
+    function updateLanguage() {
+      const lang = translations[currentLang];
+      
+      // Update all text elements with translations
+      if (!window.elementSdk?.config) {
+        // Use default translations when no config is available
+        document.getElementById('heroTitle').textContent = lang.heroTitle;
+        document.getElementById('heroSubtitle').textContent = lang.heroSubtitle;
+        document.getElementById('ctaButton').textContent = lang.ctaButton;
+        document.getElementById('aboutTitle').textContent = lang.aboutTitle;
+        document.getElementById('aboutText').textContent = lang.aboutText;
+        document.getElementById('servicesTitle').textContent = lang.servicesTitle;
+        document.getElementById('service1Title').textContent = lang.service1Title;
+        document.getElementById('service2Title').textContent = lang.service2Title;
+        document.getElementById('service3Title').textContent = lang.service3Title;
+        document.getElementById('contactTitle').textContent = lang.contactTitle;
+        document.getElementById('contactButton').textContent = lang.contactButton;
+      }
+      
+      // Always update these elements with translations (not configurable)
+      document.getElementById('service1Text').textContent = lang.service1Text;
+      document.getElementById('service2Text').textContent = lang.service2Text;
+      document.getElementById('service3Text').textContent = lang.service3Text;
+      document.getElementById('contactText').textContent = lang.contactText;
+      
+      // Projects section
+      document.getElementById('projectsTitle').textContent = lang.projectsTitle;
+      document.getElementById('project1Title').textContent = lang.project1Title;
+      document.getElementById('project1Text').textContent = lang.project1Text;
+      document.getElementById('project2Title').textContent = lang.project2Title;
+      document.getElementById('project2Text').textContent = lang.project2Text;
+      document.getElementById('project3Title').textContent = lang.project3Title;
+      document.getElementById('project3Text').textContent = lang.project3Text;
+      
+      // Footer section
+      document.getElementById('footerCompanyTitle').textContent = lang.footerCompanyTitle;
+      document.getElementById('footerCompanyText').textContent = lang.footerCompanyText;
+      document.getElementById('footerServicesTitle').textContent = lang.footerServicesTitle;
+      document.getElementById('footerService1').textContent = lang.footerService1;
+      document.getElementById('footerService2').textContent = lang.footerService2;
+      document.getElementById('footerService3').textContent = lang.footerService3;
+      document.getElementById('footerContactTitle').textContent = lang.footerContactTitle;
+      document.getElementById('footerEmail').textContent = lang.footerEmail;
+      document.getElementById('footerPhone').textContent = lang.footerPhone;
+      document.getElementById('footerAddress').textContent = lang.footerAddress;
+      document.getElementById('footerFollowTitle').textContent = lang.footerFollowTitle;
+      document.getElementById('footerCopyright').textContent = lang.footerCopyright;
+      
+      // Update button texts
+      themeToggle.textContent = isDarkMode ? lang.themeLight : lang.themeDark;
+    }
+
+    async function onConfigChange(config) {
+      const customFont = config.font_family || defaultConfig.font_family;
+      const baseFontStack = '-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
+      const baseSize = config.font_size || defaultConfig.font_size;
+
+      document.body.style.fontFamily = `${customFont}, ${baseFontStack}`;
+      
+      document.querySelector('.hero h1').style.fontSize = `${baseSize * 2.5}px`;
+      document.querySelector('.hero p').style.fontSize = `${baseSize * 0.9375}px`;
+      document.querySelector('.section-title').style.fontSize = `${baseSize * 1.875}px`;
+      document.querySelector('.about-text').style.fontSize = `${baseSize * 0.75}px`;
+      document.querySelector('.service-card h3').style.fontSize = `${baseSize * 0.9375}px`;
+      document.querySelector('.service-card p').style.fontSize = `${baseSize * 0.875}px`;
+
+      // Update configurable text content
+      document.getElementById('heroTitle').textContent = config.main_title || defaultConfig.main_title;
+      document.getElementById('heroSubtitle').textContent = config.subtitle || defaultConfig.subtitle;
+      document.getElementById('ctaButton').textContent = config.cta_button || defaultConfig.cta_button;
+      document.getElementById('aboutTitle').textContent = config.about_title || defaultConfig.about_title;
+      document.getElementById('aboutText').textContent = config.about_text || defaultConfig.about_text;
+      document.getElementById('servicesTitle').textContent = config.services_title || defaultConfig.services_title;
+      document.getElementById('service1Title').textContent = config.service_1_title || defaultConfig.service_1_title;
+      document.getElementById('service2Title').textContent = config.service_2_title || defaultConfig.service_2_title;
+      document.getElementById('service3Title').textContent = config.service_3_title || defaultConfig.service_3_title;
+      document.getElementById('contactTitle').textContent = config.contact_title || defaultConfig.contact_title;
+      document.getElementById('contactButton').textContent = config.contact_button || defaultConfig.contact_button;
+      
+      // Update language-dependent content
+      updateLanguage();
+
+      const backgroundColor = config.background_color || defaultConfig.background_color;
+      const surfaceColor = config.surface_color || defaultConfig.surface_color;
+      const textColor = config.text_color || defaultConfig.text_color;
+      const primaryActionColor = config.primary_action_color || defaultConfig.primary_action_color;
+      const secondaryActionColor = config.secondary_action_color || defaultConfig.secondary_action_color;
+
+      if (document.body.classList.contains('light-mode')) {
+        document.body.style.background = `linear-gradient(135deg, ${backgroundColor} 0%, ${surfaceColor} 100%)`;
+        document.body.style.color = textColor;
+        document.querySelectorAll('nav').forEach(el => {
+          el.style.background = `rgba(255, 255, 255, 0.9)`;
+        });
+        document.querySelectorAll('.service-card').forEach(el => {
+          el.style.background = `rgba(255, 255, 255, 0.8)`;
+        });
+      }
+
+      document.querySelectorAll('.toggle-btn').forEach(btn => {
+        btn.style.background = primaryActionColor;
+      });
+
+      document.querySelectorAll('.cta-button, .contact-button').forEach(btn => {
+        btn.style.background = `linear-gradient(135deg, ${primaryActionColor} 0%, ${secondaryActionColor} 100%)`;
+      });
+
+      document.querySelectorAll('.logo, .section-title, .hero h1').forEach(el => {
+        el.style.background = `linear-gradient(135deg, ${primaryActionColor} 0%, ${secondaryActionColor} 100%)`;
+        el.style.webkitBackgroundClip = 'text';
+        el.style.webkitTextFillColor = 'transparent';
+        el.style.backgroundClip = 'text';
+      });
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => config.background_color || defaultConfig.background_color,
+              set: (value) => {
+                config.background_color = value;
+                window.elementSdk.setConfig({ background_color: value });
+              }
+            },
+            {
+              get: () => config.surface_color || defaultConfig.surface_color,
+              set: (value) => {
+                config.surface_color = value;
+                window.elementSdk.setConfig({ surface_color: value });
+              }
+            },
+            {
+              get: () => config.text_color || defaultConfig.text_color,
+              set: (value) => {
+                config.text_color = value;
+                window.elementSdk.setConfig({ text_color: value });
+              }
+            },
+            {
+              get: () => config.primary_action_color || defaultConfig.primary_action_color,
+              set: (value) => {
+                config.primary_action_color = value;
+                window.elementSdk.setConfig({ primary_action_color: value });
+              }
+            },
+            {
+              get: () => config.secondary_action_color || defaultConfig.secondary_action_color,
+              set: (value) => {
+                config.secondary_action_color = value;
+                window.elementSdk.setConfig({ secondary_action_color: value });
+              }
+            }
+          ],
+          borderables: [],
+          fontEditable: {
+            get: () => config.font_family || defaultConfig.font_family,
+            set: (value) => {
+              config.font_family = value;
+              window.elementSdk.setConfig({ font_family: value });
+            }
+          },
+          fontSizeable: {
+            get: () => config.font_size || defaultConfig.font_size,
+            set: (value) => {
+              config.font_size = value;
+              window.elementSdk.setConfig({ font_size: value });
+            }
+          }
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ["main_title", config.main_title || defaultConfig.main_title],
+          ["subtitle", config.subtitle || defaultConfig.subtitle],
+          ["cta_button", config.cta_button || defaultConfig.cta_button],
+          ["about_title", config.about_title || defaultConfig.about_title],
+          ["about_text", config.about_text || defaultConfig.about_text],
+          ["services_title", config.services_title || defaultConfig.services_title],
+          ["service_1_title", config.service_1_title || defaultConfig.service_1_title],
+          ["service_2_title", config.service_2_title || defaultConfig.service_2_title],
+          ["service_3_title", config.service_3_title || defaultConfig.service_3_title],
+          ["contact_title", config.contact_title || defaultConfig.contact_title],
+          ["contact_button", config.contact_button || defaultConfig.contact_button]
+        ])
+      });
+    }
+
+    updateLanguage();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'996d18ff1052525c',t:'MTc2MTg1MDIxOS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
